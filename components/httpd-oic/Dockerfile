@@ -69,6 +69,7 @@ RUN apk update && apk add --no-cache \
 # configure apache 
 RUN  apk add --no-cache sed && \
   echo "LoadModule auth_openidc_module /usr/lib/apache2/mod_auth_openidc.so" >>  ${APACHE_DEFAULT_CONF} && \
+  echo "SetEnv proxy-nokeepalive 1" >> ${APACHE_DEFAULT_CONF} && \
   ln -sfT /dev/stderr "${APACHE_LOG_DIR}/error.log" && \
   ln -sfT /dev/stdout "${APACHE_LOG_DIR}/access.log" && \
   ln -sfT /dev/stdout "${APACHE_LOG_DIR}/other_vhosts_access.log" && \

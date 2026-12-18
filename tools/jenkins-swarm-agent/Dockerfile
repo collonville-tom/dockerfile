@@ -2,8 +2,8 @@
 FROM eclipse-temurin:21-jre-jammy
 
 # Arguments pour la maintenance (à mettre à jour via ta CI)
-ARG DOCKER_VERSION="25.0.3"
-ARG SWARM_CLIENT_VERSION="3.44"
+ARG DOCKER_VERSION="29.5.1"
+ARG SWARM_CLIENT_VERSION="1258.vda_14ddda_0613"
 ARG JENKINS_UID="1000"
 ARG JENKINS_GID="1000"
 
