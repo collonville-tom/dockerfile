@@ -38,6 +38,7 @@ RUN apk update && apk add --no-cache \
   curl \
   apache2-dev \
   curl-dev \
+  pcre \
   pcre-dev \
   libtool \
   && \
@@ -64,7 +65,8 @@ RUN apk update && apk add --no-cache \
 #                                                                   apxs:Error: Command failed with rc=65536
 #  cd ../.. && \
   rm -fr ${BUILD_DIR} && \
-  apk del git cjose-dev apache2-dev autoconf automake build-base wget curl-dev pcre-dev libtool
+  apk del git cjose-dev apache2-dev autoconf automake build-base wget curl-dev pcre-dev libtool && \
+  ! (ldd /usr/lib/apache2/mod_auth_openidc.so 2>&1 || true) | grep -q "Error loading shared library"
 
 # configure apache 
 RUN  apk add --no-cache sed && \
